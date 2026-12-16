@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CircleSave — Rotating Savings Circles in Pi</title>
+<meta name="description" content="CircleSave helps small groups run a rotating savings circle (arisan) in Pi: locked turn order, on-chain contributions, transparent ledger.">
+<link rel="stylesheet" href="/styles.css">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
+</head>
+<body>
+<header class="top">
+  <img src="/logo.svg" alt="" width="34" height="34">
+  <div><strong>CircleSave</strong><span>Rotating savings circles in Pi</span></div>
+  <span id="modeBadge" class="badge">Loading…</span>
+</header>
+
+<div id="demoBanner" class="banner" hidden>
+  <strong>Demo mode.</strong> You are outside Pi Browser (or demo data is on), so sign-in and
+  payments are simulated and labelled. Open this app in Pi Browser for real Pi sign-in and payments.
+</div>
+<div id="dueBanner" class="banner warn" hidden></div>
+
+<main>
+  <section class="hero">
+    <h1>Save together, take turns.</h1>
+    <p>CircleSave brings the <em>arisan</em> — the rotating savings circle trusted across
+    Indonesia — to Pi. A small group contributes the same amount of Pi every period.
+    Each period, one member receives the whole pool, in a turn order locked when the
+    circle fills. No interest, no bidding, no yield. Just a clear schedule and a ledger
+    everyone in the circle can see.</p>
+    <div class="row">
+      <button id="signInBtn" class="primary">Sign in with Pi</button>
+      <button id="demoBtn" class="ghost">Explore demo</button>
+    </div>
+    <p id="userLine" class="muted" role="status"></p>
+  </section>
+
+  <section>
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><strong>Create or join a circle</strong> with an invite code (3–12 members).</li>
+      <li><strong>Turn order locks</strong> when the circle is full — join order or a verifiable shuffle.</li>
+      <li><strong>Contribute each period</strong> with a Pi payment. Your contribution counts only after the server confirms completion.</li>
+      <li><strong>The pool is paid to that period's member</strong> and recorded in the ledger with its transaction id.</li>
+    </ol>
+    <div class="notice">
+      <strong>Honest custody note:</strong> Pi App-to-User payments are not yet available on
+      Mainnet, so payouts are sent manually by the circle operator from the app wallet.
+      Every period shows <em>payout pending</em> until it is <em>paid</em> with a transaction id
+      you can check. CircleSave is not trustless and not an investment; keep circles small
+      and only with people you trust.
+    </div>
+  </section>
+
+  <section>
+    <h2>Circles</h2>
+    <div id="groups" class="cards"><p class="muted">Loading circles…</p></div>
+  </section>
+
+  <section id="detail" hidden>
+    <h2 id="detailTitle"></h2>
+    <p id="detailMeta" class="muted"></p>
+    <h3>Turn order</h3>
+    <ol id="rotation" class="rotation"></ol>
+    <h3>Ledger</h3>
+    <div id="ledger"></div>
+    <h3>Members</h3>
+    <div id="members"></div>
+  </section>
+
+  <section>
+    <h2>Start a circle</h2>
+    <form id="createForm">
+      <label>Circle name <input name="name" required minlength="3" maxlength="60" placeholder="Neighbours savings circle"></label>
+      <label>Members (3–12) <input name="memberCount" type="number" min="3" max="12" value="5" required></label>
+      <label>Contribution per period (Pi) <input name="contributionPi" type="number" min="0.1" step="0.1" value="5" required></label>
+      <label>Period
+        <select name="intervalDays">
+          <option value="7">Every week</option>
+          <option value="14">Every 2 weeks</option>
+          <option value="30" selected>Every month</option>
+        </select>
+      </label>
+      <label>Turn order
+        <select name="rotationMode">
+          <option value="join">Join order</option>
+          <option value="shuffle">Verifiable shuffle</option>
+        </select>
+      </label>
+      <button class="primary" type="submit">Create circle</button>
+    </form>
+    <form id="joinForm" class="join">
+      <label>Have an invite code? <input name="inviteCode" placeholder="ABC123" maxlength="8" required></label>
+      <button class="ghost" type="submit">Join circle</button>
+    </form>
+    <p id="formMsg" class="muted" role="status"></p>
+  </section>
+</main>
+
+<footer>
+  <a href="/privacy">Privacy policy</a> ·
+  <span>CircleSave is an independent app and is not affiliated with Pi Network.</span>
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>

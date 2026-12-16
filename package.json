@@ -1,0 +1,1 @@
+{"description":"CircleSave - rotating savings circles (arisan) in Pi. Pi Next Hackathon MVP.","engines":{"node":">=18"},"main":"server.js","name":"circlesave","private":true,"scripts":{"start":"node server.js","test":"node --test test/*.test.js"},"version":"0.1.0"}
