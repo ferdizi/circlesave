@@ -80,6 +80,7 @@ const server = http.createServer(async (req, res) => {
     const isGet = req.method === 'GET' || req.method === 'HEAD';
     if (isGet && (p === '/' || p === '/index.html')) return serveStatic(res, 'index.html');
     if (isGet && p === '/privacy') return serveStatic(res, 'privacy.html');
+    if (isGet && p === '/terms') return serveStatic(res, 'terms.html');
     if (isGet && ['/app.js', '/styles.css', '/logo.svg'].includes(p)) return serveStatic(res, p.slice(1));
     if (isGet && p === '/healthz') return ok(res, { ok: true, demo: DEMO, sandbox: SANDBOX });
     if (isGet && p === '/validation-key.txt') {
