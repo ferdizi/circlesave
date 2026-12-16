@@ -29,10 +29,10 @@ Add `?demo=1` to force demo mode.
 - Contributions use `Pi.createPayment({ amount, memo, metadata: { groupId, periodId, memberUid } })`.
   Server callbacks `POST /api/payments/approve` and `/api/payments/complete` validate
   member + exact amount + period, call Platform API
-  `POST /v2/payments/{id}/approve|complete` with `Authorization: Key $PI_API_KEY`,
+  `POST /v2/payments/{id}/approve|complete` with `Authorization: Key $PI_NETWORK_API_KEY`,
   and are **idempotent** (Pi retries them). A contribution counts only after complete.
 - Incomplete payments reported at sign-in are recovered via `POST /api/payments/incomplete`.
-- `PI_API_KEY` is server-only env (see `.env.example`). Never in client code, chat, or repo.
+- `PI_NETWORK_API_KEY` is server-only env (see `.env.example`). Never in client code, chat, or repo.
   Without a key, platform calls are stubbed and labelled, so local/demo flow still works.
 
 ## Honest custody disclosure
@@ -77,7 +77,7 @@ test/core.test.js  node:test suite
 
 1. Swap `lib/store.js` in-memory maps for Postgres (users, groups, members,
    periods, contributions with unique payment_id, payouts).
-2. Deploy HTTPS on a domain that does not start with "pi"; set `PI_API_KEY`,
+2. Deploy HTTPS on a domain that does not start with "pi"; set `PI_NETWORK_API_KEY`,
    `PI_SANDBOX=true` first, `DEMO_MODE=false`, `OPERATOR_TOKEN`.
 3. One full Sandbox payment in Pi Browser, then `PI_SANDBOX=false` and one small
    Mainnet payment proof (amount approved by Gadiel).
