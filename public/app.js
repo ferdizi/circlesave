@@ -26,11 +26,31 @@ function setMode() {
   $('#demoBtn').hidden = !state.demo;
 }
 
+let piInitPromise = null;
+function piSandbox() {
+  // sandbox:true is ONLY for the Pi Sandbox proxy (sandbox.minepi.com framing
+  // a localhost dev server). In Pi Browser (pinet.com staging/production)
+  // sandbox must be false, otherwise authenticate hangs with no response.
+  const ref = document.referrer || '';
+  return /sandbox\.minepi\.com/.test(ref) || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+}
+function initPi() {
+  if (!piInitPromise) {
+    // Pi.init is async: authenticate before it settles silently hangs.
+    piInitPromise = Promise.resolve(window.Pi.init({ version: '2.0', sandbox: piSandbox() }));
+  }
+  return piInitPromise;
+}
 async function signIn() {
   try {
     if (state.demo || typeof window.Pi === 'undefined') return demoSignIn();
-    window.Pi.init({ version: '2.0', sandbox: Boolean(state.config && state.config.sandbox) });
-    const auth = await window.Pi.authenticate(['username', 'payments'], onIncompletePayment);
+    $('#userLine').textContent = 'Opening Pi sign-in… approve in Pi Browser if prompted.';
+    await initPi();
+    const auth = await Promise.race([
+      window.Pi.authenticate(['username', 'payments'], onIncompletePayment),
+      new Promise((_, reject) => setTimeout(() => reject(new Error(
+        'Pi sign-in timed out. Open this app in Pi Browser via circlesave7914.pinet.com, or in the Pi Sandbox with the localhost dev server.')), 30000)),
+    ]);
     state.accessToken = auth.accessToken;
     const { user } = await api('/api/auth/verify', { accessToken: auth.accessToken });
     state.user = user;
@@ -188,5 +208,6 @@ $('#joinForm').addEventListener('submit', async e => {
 (async () => {
   try { state.config = await api('/api/config'); } catch { state.config = null; }
   setMode();
+  if (typeof window.Pi !== 'undefined' && !state.demo) initPi().catch(() => {});
   await loadGroups().catch(e => { $('#groups').innerHTML = '<p class="muted">' + esc(e.message) + '</p>'; });
 })();

@@ -23,7 +23,8 @@ const CSP = [
   "script-src 'self' https://sdk.minepi.com",
   "style-src 'self'",
   "img-src 'self' data:",
-  "connect-src 'self' https://socialchain.app",
+  "connect-src 'self' https://socialchain.app https://*.minepi.com https://*.pinet.com",
+  "frame-src 'self' https://*.minepi.com https://*.pinet.com https://socialchain.app",
   "frame-ancestors 'self' https://*.pinet.com https://*.minepi.com",
   "base-uri 'self'",
   "form-action 'self'",
@@ -81,6 +82,11 @@ const server = http.createServer(async (req, res) => {
     if (isGet && p === '/privacy') return serveStatic(res, 'privacy.html');
     if (isGet && ['/app.js', '/styles.css', '/logo.svg'].includes(p)) return serveStatic(res, p.slice(1));
     if (isGet && p === '/healthz') return ok(res, { ok: true, demo: DEMO, sandbox: SANDBOX });
+    if (isGet && p === '/validation-key.txt') {
+      const key = process.env.PI_VALIDATION_KEY;
+      if (!key) return fail(res, 404, 'Validation key not configured');
+      return send(res, 200, key, 'text/plain');
+    }
 
     // ---- API ----
     if (req.method === 'GET' && p === '/api/config') {
