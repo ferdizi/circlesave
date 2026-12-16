@@ -46,10 +46,10 @@ icon-1024.png (1024×1024)
 3. screenshot-3-ledger.png
 
 ## Privacy policy URL
-https://circlesave-ferdizis-projects.vercel.app/privacy
+https://circlesave-prod.vercel.app/privacy
 
 ## Terms of use URL
-https://circlesave-ferdizis-projects.vercel.app/terms
+https://circlesave-prod.vercel.app/terms
 
 Note: privacy/terms are served by the app itself on the deployed domain.
 If the console wants the Production domain specifically, use the same
